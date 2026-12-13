@@ -14,7 +14,7 @@
 </h1>
 
 <p>
-<span>基于 Rust 和 Qt Quick 构建的<br>RinUI 原生宿主层</span>  &emsp;&emsp;
+<span>rinui-rs · RinUI 的 Rust 宿主</span>  &emsp;&emsp;
 <b>中文</b> | <a href="../README.md">English</a>
 </p>
 
@@ -25,51 +25,27 @@
 
 </div>
 
-`rinui-rs` 为上游 [RinUI](https://github.com/RinLit-233-shiroko/Rin-UI) 的 Fluent 风格 Qt Quick (QML) 组件提供独立、可复用的 Rust / CXX-Qt 6 宿主层。
-以 Rust + C++/Objective-C++ 替代 Python/PySide6 运行时，保留上游 QML 组件与主题，并将 `upstream/Rin-UI` 作为锁定提交的子模块保持不变。
+`rinui-rs` 让 Rust 应用在 Windows、macOS 和 Linux 上使用 [RinUI](https://github.com/RinLit-233-shiroko/Rin-UI) 的 Fluent 风格 Qt Quick 控件。它通过 CXX-Qt 加载 QML 并运行 Qt 6 事件循环，无需安装 Python 或 PySide6。
 
-RinUI Gallery 用交互式示例浏览 RinUI 的 Fluent 风格 Qt Quick/QML 控件，查看组件说明、图标和源码入口。
+- [`rinui-host`](../crates/rinui-host/) 将 QML 控件、主题、图标和翻译内嵌为 Qt 资源，开发时也可从文件系统加载 QML。
+- [`rinui-platform`](../crates/rinui-platform/) 管理应用配置和平台设置，不依赖 Qt。
+- [`rinui-gallery`](../examples/gallery/) 通过交互式控件示例和图标库展示 Rust 宿主的用法。
 
-### 截图展示
-![RinUI Gallery 首页](/docs/img/shot_1.png)
+Rust 接入指南和 QML 组件说明见 [rinui-rs 文档](https://rinui-rs.undef.work/)。
 
-<details style="text-align: center">
-<summary>更多截图...</summary>
+![RinUI Gallery 首页](./img/shot_1.png)
 
-![RinUI Gallery 图标库](/docs/img/img_1.png)
-![ColorPicker 控件示例](/docs/img/img_2.png)
-![RinUI Gallery 深色主题](/docs/img/img_3.png)
-![RinUI Gallery 概览](/docs/img/img.png)
+<details>
+<summary>更多 Gallery 截图</summary>
+
+以下截图来自 RinUI Gallery，展示了 `rinui-rs` 与上游共用的 QML 控件。
+
+![Fluent 图标搜索](./img/img_1.png)
+![ColorPicker 控件示例](./img/img_2.png)
+![Gallery 深色模式](./img/img_3.png)
+![rinui-rs 文档与 Gallery 概览](./img/img.png)
+
 </details>
-
-<p align="center">
-    <a href="https://apps.microsoft.com/detail/9NJGH90NLXDM?referrer=appbadge&mode=full" target="_blank"  rel="noopener noreferrer">
-        <picture>
-        <source
-          media="(prefers-color-scheme: dark)"
-          srcset="https://get.microsoft.com/images/zh-cn%20light.svg">
-        <img src="https://get.microsoft.com/images/zh-cn%20dark.svg" width="200"/>
-      </picture>
-    </a>
-</p>
-
-> 上方商店入口指向上游 RinUI Gallery（PySide 版本）；本仓库的 Rust Gallery 请通过下方源码流程构建。
-
-> 横幅中的图片来自 Pixiv，PID：[125975786](https://www.pixiv.net/artworks/125975786)
-
-> [!NOTE]
-> 本仓库为 `rinui-rs`（`0.1.0-alpha.2`）。文档结构改编自上游 RinUI，项目标识与部分截图已更新为本仓库版本。
-
-### 特性
-* 优雅的 Fluent Design 控件（WIP）
-* 深浅色模式以及自动切换
-* 兼容原版 QML 控件名
-* 国际化支持
-* Rust / CXX-Qt 原生宿主，无需 Python/PySide6 运行时
-* 内嵌 QRC 与开发文件系统两种资源模式
-* Windows、macOS、Linux 平台适配
-* 主题系统（WIP）
-* 上游 QML 组件文档，[现在可以在此预览](https://ui.rinlit.cn/)
 
 ## 🪄 使用方法
 
@@ -132,33 +108,22 @@ cargo build --release -p rinui-gallery
 
 桌面打包脚本：[macOS](../scripts/package_macos.sh)、[Windows](../scripts/package_windows.ps1)、[MSIX](../scripts/package_msix.ps1)、[Linux](../scripts/package_linux.sh)。
 
-在线接入指南与组件说明见 [RinUI-rs 文档](https://rinui-rs.undef.work/)。维护者可参考 [crates.io 发布流程](../README.md#publishing-to-cratesio)。
+## 参与贡献
 
-> [!NOTE]
-> [上游在线文档](https://ui.rinlit.cn/)介绍 RinUI 的 QML 组件和主题，其中 Python/PySide 安装与启动说明适用于上游项目；本仓库请使用上述 Rust 宿主流程。
+`rinui-rs` 目前处于 Alpha 阶段，欢迎[反馈问题](https://github.com/unDefFtr/rinui-rs/issues)或[提交代码](https://github.com/unDefFtr/rinui-rs/pulls)。
 
 ## 🙌 致谢
-### 资源
-- [RinUI](https://github.com/RinLit-233-shiroko/Rin-UI)（上游 QML 组件、主题与文档）
+
+- [RinUI](https://github.com/RinLit-233-shiroko/Rin-UI) 提供 QML 组件、主题和 Gallery 示例，本仓库通过 `upstream/Rin-UI` 子模块固定其版本。
+- [Gallery 横幅插画（Pixiv）](https://www.pixiv.net/artworks/125975786)
 - [Qt Quick](https://www.qt.io/)
 - [CXX-Qt](https://github.com/KDAB/cxx-qt)
 - [Fluent Design System](https://fluent2.microsoft.design/)
 - [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons/)
 - [WinUI 3 Gallery](https://github.com/microsoft/WinUI-Gallery)
 
-### 贡献者
-欢迎通过本仓库的 [Issues](https://github.com/unDefFtr/rinui-rs/issues) 和 [Pull Requests](https://github.com/unDefFtr/rinui-rs/pulls) 提出建议或贡献代码。
-
-感谢上游 RinUI 的作者和贡献者：
-[![Contributors](http://contrib.nn.ci/api?repo=rinlit-233-shiroko/Rin-UI)](https://github.com/RinLit-233-shiroko/Rin-UI/graphs/contributors)
-
 ## 📜 许可证
-本项目采用 **MIT** 许可证，你可以在[许可证文件](../LICENSE)中了解更多信息。
 
-Rust 宿主代码：Copyright © 2026 unDefFtr。
-上游 RinUI 与沿用文档、图片：Copyright © 2025 RinLit。
-第三方组件许可见 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)。
+`rinui-rs` 采用 [MIT 许可证](../LICENSE)。
 
-##
-
-`rinui-rs` 仍处于 Alpha 阶段，欢迎提出建议并贡献代码。❤️
+上游 RinUI 及沿用的文档和图片版权归 RinLit 所有（© 2025）。第三方许可见 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)。

@@ -14,7 +14,7 @@
 </h1>
 
 <p>
-<span>A native Rust host for RinUI <br> built with Rust and Qt Quick</span>  &emsp;&emsp;
+<span>rinui-rs · A Rust host for RinUI</span>  &emsp;&emsp;
 <b>English</b> | <a href="./docs/README_zhCN.MD">中文</a>
 </p>
 
@@ -25,53 +25,27 @@
 
 </div>
 
-`rinui-rs` is an independent, reusable Rust / CXX-Qt 6 host for the Fluent-style Qt Quick (QML) components from [RinUI](https://github.com/RinLit-233-shiroko/Rin-UI).
-It replaces the Python/PySide6 runtime with Rust + C++/Objective-C++ while retaining upstream QML components and themes. The pinned `upstream/Rin-UI` submodule remains unmodified.
+`rinui-rs` lets Rust applications use [RinUI](https://github.com/RinLit-233-shiroko/Rin-UI)'s Fluent-style Qt Quick controls on Windows, macOS, and Linux. It uses CXX-Qt to load QML and run the Qt 6 event loop without Python or PySide6.
 
-Explore RinUI's Fluent-inspired Qt Quick/QML controls through interactive samples, documentation, icons, and source links.
+- [`rinui-host`](./crates/rinui-host/) embeds QML controls, themes, icons, and translations as Qt resources. During development, it can load QML from the filesystem.
+- [`rinui-platform`](./crates/rinui-platform/) manages application configuration and platform settings without a Qt dependency.
+- [`rinui-gallery`](./examples/gallery/) demonstrates the Rust host with interactive control samples and an icon browser.
 
-### Screenshots
-![RinUI Gallery home](/docs/img/en/shot_1.png)
+See the [rinui-rs documentation](https://rinui-rs.undef.work/) for Rust integration guides and the QML component reference.
 
-<details style="text-align: center">
-<summary>More screenshots...</summary>
+![RinUI Gallery home](./docs/img/en/shot_1.png)
 
-![RinUI Gallery icon library](/docs/img/en/img_1.png)
-![RinUI Gallery ColorPicker sample](/docs/img/en/img_2.png)
-![RinUI Gallery dark theme](/docs/img/en/img_3.png)
-![RinUI Gallery overview](/docs/img/en/img.png)
+<details>
+<summary>More Gallery screenshots</summary>
+
+These screenshots from RinUI Gallery show the QML controls shared with `rinui-rs`.
+
+![Fluent icon search](./docs/img/en/img_1.png)
+![ColorPicker sample](./docs/img/en/img_2.png)
+![Gallery in dark mode](./docs/img/en/img_3.png)
+![rinui-rs documentation and Gallery overview](./docs/img/en/img.png)
+
 </details>
-
-
-<p align="center">
-    <a href="https://apps.microsoft.com/detail/9NJGH90NLXDM?referrer=appbadge&mode=full" target="_blank"  rel="noopener noreferrer">
-        <picture>
-        <source
-          media="(prefers-color-scheme: dark)"
-          srcset="https://get.microsoft.com/images/en-us%20light.svg">
-        <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200"/>
-      </picture>
-    </a>
-</p>
-
-> The store link above opens the upstream RinUI Gallery (PySide version). Build this repository's Rust Gallery from source using the instructions below.
-
-> The image in the banner comes from Pixiv, PID: [125975786](https://www.pixiv.net/artworks/125975786)
-
-
-> [!NOTE]
-> This repository is `rinui-rs` (`0.1.0-alpha.2`). The documentation layout is adapted from upstream RinUI; branding and selected screenshots have been updated for this repository.
-
-### Features
-* Elegant Fluent Design controls (WIP)
-* Dark and light mode, automatic switching
-* Compatible with original QML control names
-* i18n Internationalization
-* Native Rust / CXX-Qt host with no Python/PySide6 runtime
-* Embedded QRC and developer filesystem resource modes
-* Windows, macOS, and Linux platform integration
-* Theme system (WIP)
-* [RinUI-rs documentation](https://rinui-rs.undef.work/) for Rust integration and QML components
 
 ## 🪄 Usage
 
@@ -134,31 +108,22 @@ cargo build --release -p rinui-gallery
 
 Desktop packaging scripts are available for [macOS](./scripts/package_macos.sh), [Windows](./scripts/package_windows.ps1), [MSIX](./scripts/package_msix.ps1), and [Linux](./scripts/package_linux.sh).
 
-> [!NOTE]
-> The [upstream documentation](https://ui.rinlit.cn/) describes RinUI's QML components and themes. Its Python/PySide installation and startup instructions apply to upstream RinUI; use the Rust host workflow above for this repository.
+## Contributing
+
+`rinui-rs` is in alpha. We welcome [issue reports](https://github.com/unDefFtr/rinui-rs/issues) and [pull requests](https://github.com/unDefFtr/rinui-rs/pulls).
 
 ## 🙌 Acknowledgements
-### Resources
-- [RinUI](https://github.com/RinLit-233-shiroko/Rin-UI) (upstream QML components, themes, and documentation)
+
+- [RinUI](https://github.com/RinLit-233-shiroko/Rin-UI) provides the QML components, themes, and Gallery examples through the pinned `upstream/Rin-UI` submodule.
+- [Gallery banner artwork on Pixiv](https://www.pixiv.net/artworks/125975786)
 - [Qt Quick](https://www.qt.io/)
 - [CXX-Qt](https://github.com/KDAB/cxx-qt)
 - [Fluent Design System](https://fluent2.microsoft.design/)
 - [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons/)
 - [WinUI 3 Gallery](https://github.com/microsoft/WinUI-Gallery)
 
-### Contributors
-Contributions are welcome through this repository's [Issues](https://github.com/unDefFtr/rinui-rs/issues) and [Pull Requests](https://github.com/unDefFtr/rinui-rs/pulls).
-
-Thanks to the upstream RinUI author and contributors:
-[![Contributors](http://contrib.nn.ci/api?repo=rinlit-233-shiroko/Rin-UI)](https://github.com/RinLit-233-shiroko/Rin-UI/graphs/contributors)
-
 ## 📜 License
-This project is licensed under the **MIT** License, you can learn more about it in the [license file](./LICENSE).
 
-Rust host code: Copyright © 2026 unDefFtr.
-Upstream RinUI and reused documentation/images: Copyright © 2025 RinLit.
-See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) for third-party licenses.
+`rinui-rs` is licensed under the [MIT License](./LICENSE).
 
-##
-
-`rinui-rs` is in Alpha. Suggestions and contributions are welcome. ❤️
+RinUI and the reused documentation and images are copyright © 2025 RinLit. See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) for third-party licenses.
