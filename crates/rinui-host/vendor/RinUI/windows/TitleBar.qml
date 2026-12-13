@@ -230,6 +230,7 @@ Item {
             objectName: "rinuiTitleBarLeadingHost"
             Layout.fillHeight: true
             Layout.preferredWidth: childrenRect.width
+            Layout.minimumWidth: childrenRect.width
             visible: children.length > 0
             clip: true
         }
